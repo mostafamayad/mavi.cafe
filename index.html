@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Mavi's Opening | Tanta</title>
+  <meta
+    name="description"
+    content="A new spot in Tanta is waiting for you! See you on Thursday 10/12 at MAVI — Tanta, End of Qutayni St. with Saeed St., next to Rizk Design."
+  />
+
+  <!-- Open Graph / Social Sharing Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Welcome to Mavi's Opening ❤️" />
+  <meta
+    property="og:description"
+    content="A new spot in Tanta is waiting for you! See you on Thursday 10/12 — End of Qutayni St. with Saeed St., next to Rizk Design."
+  />
+  <meta property="og:image" content="assets/mavi-mascot.png" />
+  <meta name="theme-color" content="#6B0F12" />
+
+  <!-- Fonts matching MAVI brand identity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sunlit diagonal window light overlay (inspired by MAVI profile & cover) -->
+  <div class="sunlight-overlay" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Stage 1: Opening Welcome Gate -->
+  <section id="welcome-gate" class="welcome-gate" aria-label="Mavi Opening Welcome">
+    <div class="gate-curve" aria-hidden="true"></div>
+    <div class="gate-content">
+      <div class="brand-badge-pill">
+        <span class="dot-live"></span>
+        <span>TANTA GRAND OPENING</span>
+      </div>
+
+      <div class="mavi-wordmark" aria-label="MAVI">MAVI</div>
+      <p class="mavi-subtagline">GOOD VIBES <span class="sep">|</span> GREAT TIMES</p>
+
+      <h1 class="gate-title">
+        Welcome to <span class="highlight-script">Mavi's</span> Opening
+      </h1>
+
+      <p class="gate-subtitle">
+        Something warm, cozy &amp; unforgettable just landed in Tanta.
+      </p>
+
+      <button id="enter-btn" class="btn-primary btn-pulse" type="button">
+        <span>Open Your Invitation</span>
+        <span class="btn-icon" aria-hidden="true">☕</span>
+      </button>
+
+      <p id="auto-enter-hint" class="auto-hint">Opening automatically in <span id="gate-timer">3</span>s…</p>
+    </div>
+  </section>
+
+  <!-- Stage 2: Main Interactive Invitation -->
+  <main id="main-invitation" class="main-invitation" aria-hidden="true">
+    <!-- Top Compact Brand Bar -->
+    <header class="top-bar">
+      <div class="container top-bar-inner">
+        <div class="brand-mini">
+          <span class="mini-logo">MAVI</span>
+          <span class="mini-tag">GOOD VIBES | GREAT TIMES</span>
+        </div>
+        <div class="top-actions">
+          <span class="ar-pill" lang="ar" dir="rtl">ماڤي في طنطا ❤️</span>
+          <button id="sound-toggle-btn" class="btn-ghost-sm" type="button" aria-pressed="true" title="Toggle Sound Effects">
+            🔊 Sound
+          </button>
+          <button id="replay-intro-btn" class="btn-ghost-sm" type="button" title="Replay Welcome">
+            ↻ Replay
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section: Welcome + Character Entrance + Speech Card -->
+    <section class="hero-section">
+      <div class="hero-burgundy-curve" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Character Column -->
+        <div class="mascot-stage">
+          <div class="mascot-glow" aria-hidden="true"></div>
+          <div class="steam-wrap" aria-hidden="true">
+            <span class="steam s1"></span>
+            <span class="steam s2"></span>
+            <span class="steam s3"></span>
+          </div>
+          <img
+            id="mascot-img"
+            src="assets/mavi-mascot.png"
+            alt="MAVI Coffee Cup Mascot waving hello"
+            class="mascot-img"
+          />
+          <button id="boop-mascot-btn" class="mascot-chip" type="button">
+            ✨ Tap me for a vibe!
+          </button>
+        </div>
+
+        <!-- Speech & Invitation Card Column -->
+        <div class="invitation-col">
+          <div class="opening-kicker">
+            <span class="pill-maroon">WELCOME TO MAVI'S OPENING</span>
+            <span class="pill-cream">☕ Café • 🎮 PlayStation • 🎬 Cinema</span>
+          </div>
+
+          <div class="speech-card" role="region" aria-label="Mavi Opening Invitation Message">
+            <div class="speech-pointer" aria-hidden="true"></div>
+
+            <div id="mascot-mood-banner" class="mood-toast" hidden></div>
+
+            <h2 class="invite-lead">
+              A new spot in Tanta is waiting for you! <span aria-hidden="true">❤️</span>
+            </h2>
+
+            <div class="invite-date-box">
+              <div class="date-badge">
+                <span class="date-day">THU</span>
+                <span class="date-num">10/12</span>
+              </div>
+              <div class="date-copy">
+                <p class="date-main">See you on Thursday 10/12! 👀</p>
+                <p class="date-sub">Come for the coffee, stay for the experience!</p>
+              </div>
+            </div>
+
+            <div class="invite-location-box">
+              <span class="loc-pin" aria-hidden="true">📍</span>
+              <div>
+                <p class="loc-title">Location</p>
+                <p class="loc-address">
+                  Tanta - End of Qutayni St. with Saeed St., next to Rizk Design
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Countdown -->
+            <div class="countdown-panel" aria-label="Countdown to Opening Day">
+              <p class="countdown-label" id="countdown-heading">Countdown to Opening Day</p>
+              <div class="countdown-grid" id="countdown-grid">
+                <div class="cd-item">
+                  <span class="cd-val" id="cd-days">00</span>
+                  <span class="cd-unit">Days</span>
+                </div>
+                <div class="cd-item">
+                  <span class="cd-val" id="cd-hours">00</span>
+                  <span class="cd-unit">Hours</span>
+                </div>
+                <div class="cd-item">
+                  <span class="cd-val" id="cd-mins">00</span>
+                  <span class="cd-unit">Mins</span>
+                </div>
+                <div class="cd-item">
+                  <span class="cd-val" id="cd-secs">00</span>
+                  <span class="cd-unit">Secs</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="cta-row">
+              <a
+                class="btn-primary"
+                href="https://www.google.com/maps/search/?api=1&query=Qutayni+St+Saeed+St+Tanta+Egypt"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>📍 Open Google Maps</span>
+              </a>
+              <button id="copy-address-btn" class="btn-secondary" type="button">
+                📋 Copy Address
+              </button>
+              <button id="calendar-btn" class="btn-outline" type="button">
+                🗓️ Save Date
+              </button>
+              <button id="share-btn" class="btn-outline" type="button">
+                🔗 Share Invite
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inside MAVI: Cafe | PlayStation | Cinema -->
+    <section class="corners-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">YOUR FAVORITE SPOT FOR EVERY MOOD</span>
+          <h2 class="section-title">
+            Every corner has a <span class="highlight-script">story…</span>
+          </h2>
+          <p class="section-desc">
+            Warm sunlit coffee vibes by day, twinkling starlight gaming &amp; cinema nights with your crew.
+          </p>
+        </div>
+
+        <div class="corners-grid">
+          <article class="corner-card corner-cafe">
+            <div class="corner-icon">☕</div>
+            <h3>Artisan Café</h3>
+            <p>
+              Rich coffee, cozy walnut-wood &amp; cream interiors, and warm sunlit corners built for long talks.
+            </p>
+            <span class="corner-tag">Good Vibes</span>
+          </article>
+
+          <article class="corner-card corner-starlight">
+            <div class="starlight-dots" aria-hidden="true"></div>
+            <div class="corner-icon">🎮</div>
+            <h3>PlayStation Lounge</h3>
+            <p>
+              Step under a twinkling starlight ceiling with deep red ambient lighting for unforgettable match nights.
+            </p>
+            <span class="corner-tag tag-red">Great Times</span>
+          </article>
+
+          <article class="corner-card corner-starlight">
+            <div class="starlight-dots" aria-hidden="true"></div>
+            <div class="corner-icon">🎬</div>
+            <h3>Cinema Room</h3>
+            <p>
+              Private big-screen sessions with cozy seating — bring your friends and make every night a premiere.
+            </p>
+            <span class="corner-tag tag-red">Soon You're Part Of It</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive VIP Opening Pass / RSVP -->
+    <section class="rsvp-section">
+      <div class="container">
+        <div class="rsvp-grid">
+          <div class="rsvp-form-card">
+            <span class="eyebrow">COUNT ME IN</span>
+            <h2 class="rsvp-title">Create Your Mavi Opening Pass</h2>
+            <p class="rsvp-desc">
+              Pick your first vibe and enter your name to unlock a personalized opening pass &amp; celebrate with us!
+            </p>
+
+            <form id="pass-form" class="pass-form">
+              <label class="field-label" for="guest-name">Your Name</label>
+              <input
+                id="guest-name"
+                type="text"
+                maxlength="28"
+                placeholder="e.g. Omar, Sara, Crew..."
+                autocomplete="name"
+              />
+
+              <span class="field-label">Pick Your First Vibe at MAVI</span>
+              <div class="vibe-selector" role="radiogroup" aria-label="Select your first vibe">
+                <button type="button" class="vibe-btn active" data-vibe="Coffee First ☕">
+                  ☕ Coffee First
+                </button>
+                <button type="button" class="vibe-btn" data-vibe="PlayStation Squad 🎮">
+                  🎮 PS Squad
+                </button>
+                <button type="button" class="vibe-btn" data-vibe="Cinema Night 🎬">
+                  🎬 Cinema Night
+                </button>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full">
+                ❤️ I'm Coming on Thursday 10/12!
+              </button>
+            </form>
+          </div>
+
+          <!-- Live Ticket Preview -->
+          <div class="pass-preview-wrap">
+            <div id="vip-pass" class="vip-pass">
+              <div class="pass-top">
+                <span class="pass-brand">MAVI</span>
+                <span class="pass-edition">OPENING PASS • 10/12</span>
+              </div>
+
+              <div class="pass-body">
+                <div class="pass-guest-row">
+                  <span class="pass-label">GUEST</span>
+                  <span id="pass-guest-name" class="pass-value">Special Guest</span>
+                </div>
+                <div class="pass-guest-row">
+                  <span class="pass-label">FIRST VIBE</span>
+                  <span id="pass-vibe-val" class="pass-value">Coffee First ☕</span>
+                </div>
+                <div class="pass-guest-row">
+                  <span class="pass-label">DATE &amp; SPOT</span>
+                  <span class="pass-value-sm">Thursday 10/12 • Qutayni &amp; Saeed St., Tanta</span>
+                </div>
+              </div>
+
+              <div class="pass-divider" aria-hidden="true"></div>
+
+              <div class="pass-footer">
+                <span class="pass-tagline">GOOD VIBES | GREAT TIMES</span>
+                <span id="pass-status" class="pass-status">READY TO PARTY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">MAVI</span>
+          <span>Tanta - End of Qutayni St. with Saeed St., next to Rizk Design</span>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://www.facebook.com/profile.php?id=61595163860428"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="fb-link"
+          >
+            Follow MAVI on Facebook ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
