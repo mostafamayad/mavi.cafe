@@ -157,7 +157,7 @@
     lockScroll();
     window.scrollTo(0, 0);
 
-    const totalMs = 23500;
+    const totalMs = 3900;
     const startedAt = performance.now();
     tourBanner.hidden = false;
     tourProgressFill.style.width = "0%";
@@ -165,69 +165,39 @@
     tourProgressTimer = setInterval(() => {
       const pct = Math.min(100, ((performance.now() - startedAt) / totalMs) * 100);
       tourProgressFill.style.width = `${pct.toFixed(1)}%`;
-    }, 90);
+    }, 50);
 
-    // Step 2: Speech bubble pops out after mascot settles + confetti burst
+    // Step 2: Speech bubble pops out after mascot lands + confetti burst
     tourTimeouts.push(
       setTimeout(() => {
         sfx.boop();
-        launchConfetti(75);
-      }, 1350)
+        launchConfetti(65);
+      }, 500)
     );
 
-    // Step 4: Slow, unhurried glide down to Cafe / PlayStation / Cinema corners
-    // Companion mascot joins in to walk you through each stop!
+    // Step 3: Smooth single glide from Hero -> Corners -> Opening Pass -> Closing Countdown Finale
     tourTimeouts.push(
       setTimeout(() => {
-        showTourGuide("Come with me! Let me show you our cozy Café corner ☕");
-        const y = cornersSection.getBoundingClientRect().top + window.scrollY - 72;
-        animateScrollTo(y, 3200);
-      }, 6800)
-    );
-
-    const cornerGuideLines = [
-      "First stop — artisan coffee & warm sunlit vibes! ☕",
-      "Over here — PlayStation nights under the starlight ceiling! 🎮",
-      "And our private Cinema room for unforgettable nights! 🎬"
-    ];
-
-    // Spotlight each experience card gently one by one
-    cornerCards.forEach((card, idx) => {
-      tourTimeouts.push(
-        setTimeout(() => {
-          cornerCards.forEach((c) => c.classList.remove("is-spotlight"));
-          card.classList.add("is-spotlight");
-          showTourGuide(cornerGuideLines[idx]);
-        }, 10200 + idx * 1450)
-      );
-    });
-
-    // Step 5: Slow glide down to MAVI Opening Pass
-    tourTimeouts.push(
-      setTimeout(() => {
-        cornerCards.forEach((c) => c.classList.remove("is-spotlight"));
-        showTourGuide("Write your name & grab your personal MAVI Opening Pass! 🎟️");
-        const y = rsvpSection.getBoundingClientRect().top + window.scrollY - 76;
-        animateScrollTo(y, 2800);
-      }, 14800)
-    );
-
-    // Step 6: Grand Closing Finale — Glide down to the Countdown at the very bottom
-    tourTimeouts.push(
-      setTimeout(() => {
-        showTourGuide("Counting every second — see you on Thursday 10/12! ❤️");
+        showTourGuide("Come inside! Café, PS & Cinema await ☕🎮🎬");
         const y = countdownFinale.getBoundingClientRect().top + window.scrollY - 76;
-        animateScrollTo(y, 2800);
-      }, 19200)
+        animateScrollTo(y, 2250);
+      }, 1450)
     );
 
     tourTimeouts.push(
       setTimeout(() => {
-        if (countdownFinaleCard) countdownFinaleCard.classList.add("is-spotlight");
-      }, 21800)
+        showTourGuide("Grab your MAVI Opening Pass on the way! 🎟️");
+      }, 2400)
     );
 
-    // End of showcase: unlock free scrolling & let visitor dismiss or tap the guide
+    tourTimeouts.push(
+      setTimeout(() => {
+        showTourGuide("Counting down to Thursday 10/12! ❤️");
+        if (countdownFinaleCard) countdownFinaleCard.classList.add("is-spotlight");
+      }, 3250)
+    );
+
+    // End of showcase (~3.9s total): unlock free scrolling
     tourTimeouts.push(
       setTimeout(() => {
         clearInterval(tourProgressTimer);

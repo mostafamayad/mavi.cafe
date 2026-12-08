@@ -44,6 +44,9 @@
   />
   <meta name="theme-color" content="#6B0F12" />
 
+  <!-- Preload optimized mascot so it appears instantly -->
+  <link rel="preload" as="image" href="assets/mavi-mascot.webp" type="image/webp" fetchpriority="high" />
+
   <!-- Fonts matching MAVI brand identity -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,11 +76,18 @@
 
       <div class="gate-mascot-wrap">
         <div class="gate-mascot-glow" aria-hidden="true"></div>
-        <img
-          src="assets/mavi-mascot.png"
-          alt="MAVI Coffee Cup Mascot welcoming you"
-          class="gate-mascot-img"
-        />
+        <picture>
+          <source srcset="assets/mavi-mascot.webp" type="image/webp" />
+          <img
+            src="assets/mavi-mascot.png"
+            alt="MAVI Coffee Cup Mascot welcoming you"
+            class="gate-mascot-img"
+            width="540"
+            height="720"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </picture>
       </div>
 
       <h1 class="gate-title">
@@ -139,12 +149,18 @@
             <span class="steam s2"></span>
             <span class="steam s3"></span>
           </div>
-          <img
-            id="mascot-img"
-            src="assets/mavi-mascot.png"
-            alt="MAVI Coffee Cup Mascot waving hello"
-            class="mascot-img"
-          />
+          <picture>
+            <source srcset="assets/mavi-mascot.webp" type="image/webp" />
+            <img
+              id="mascot-img"
+              src="assets/mavi-mascot.png"
+              alt="MAVI Coffee Cup Mascot waving hello"
+              class="mascot-img"
+              width="540"
+              height="720"
+              decoding="async"
+            />
+          </picture>
           <button id="boop-mascot-btn" class="mascot-chip" type="button">
             ✨ Tap me!
           </button>
@@ -387,12 +403,18 @@
       <p id="tour-guide-msg" class="tour-guide-msg">Come inside with me! ☕</p>
       <div class="tour-guide-tail" aria-hidden="true"></div>
     </div>
-    <img
-      id="tour-guide-img"
-      src="assets/mavi-mascot.png"
-      alt="MAVI Tour Guide Mascot"
-      class="tour-guide-img"
-    />
+    <picture>
+      <source srcset="assets/mavi-mascot.webp" type="image/webp" />
+      <img
+        id="tour-guide-img"
+        src="assets/mavi-mascot.png"
+        alt="MAVI Tour Guide Mascot"
+        class="tour-guide-img"
+        width="540"
+        height="720"
+        decoding="async"
+      />
+    </picture>
   </aside>
 
   <div id="tour-banner" class="tour-banner" hidden aria-live="polite">

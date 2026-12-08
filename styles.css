@@ -34,6 +34,10 @@ html {
   scroll-behavior: smooth;
 }
 
+picture {
+  display: contents;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   background-color: var(--cream);
@@ -457,7 +461,7 @@ body.is-scroll-locked {
 }
 
 .main-invitation.is-visible .wa-bubble {
-  animation: waPop 0.75s cubic-bezier(0.22, 1.32, 0.36, 1) 1.35s forwards;
+  animation: waPop 0.42s cubic-bezier(0.22, 1.32, 0.36, 1) 0.48s forwards;
 }
 
 @keyframes waPop {
@@ -579,8 +583,8 @@ body.is-scroll-locked {
 
 .main-invitation.is-visible .mascot-img {
   animation:
-    mascotEnter 0.95s cubic-bezier(0.22, 1.28, 0.36, 1) 0.18s forwards,
-    mascotBob 4.2s ease-in-out 1.2s infinite;
+    mascotEnter 0.48s cubic-bezier(0.22, 1.28, 0.36, 1) 0.06s forwards,
+    mascotBob 4.2s ease-in-out 0.6s infinite;
 }
 
 .mascot-img.is-booped {
@@ -630,7 +634,7 @@ body.is-scroll-locked {
 }
 
 .main-invitation.is-visible .mascot-chip {
-  animation: cardEnter 0.55s ease 1.1s forwards;
+  animation: cardEnter 0.32s ease 0.45s forwards;
 }
 
 .mascot-chip:hover {
@@ -647,7 +651,7 @@ body.is-scroll-locked {
 }
 
 .main-invitation.is-visible .invitation-col {
-  animation: cardEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
+  animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.88s forwards;
 }
 
 @keyframes cardEnter {
