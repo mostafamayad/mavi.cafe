@@ -112,15 +112,47 @@ body {
 .gate-content {
   position: relative;
   z-index: 2;
-  max-width: 660px;
+  max-width: 620px;
+  width: 100%;
   text-align: center;
-  background: rgba(250, 247, 244, 0.86);
+  background: rgba(250, 247, 244, 0.88);
   backdrop-filter: blur(14px);
   border: 1.5px solid rgba(107, 15, 18, 0.12);
   border-radius: var(--radius-lg);
-  padding: clamp(32px, 5vw, 56px) clamp(24px, 5vw, 48px);
+  padding: clamp(22px, 3.6vw, 40px) clamp(20px, 4.4vw, 44px);
   box-shadow: 0 28px 60px rgba(107, 15, 18, 0.14);
   animation: gateRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gate-mascot-wrap {
+  position: relative;
+  margin: 14px auto 4px;
+  width: clamp(128px, 24vw, 180px);
+  display: grid;
+  place-items: center;
+}
+
+.gate-mascot-glow {
+  position: absolute;
+  width: 110%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 29, 36, 0.2) 0%, rgba(239, 226, 216, 0) 70%);
+}
+
+.gate-mascot-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 22px rgba(59, 40, 32, 0.22));
+  animation: mascotBob 3.6s ease-in-out infinite;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.welcome-gate.is-hidden .gate-mascot-img {
+  transform: translateX(48px) scale(1.12);
+  opacity: 0;
 }
 
 @keyframes gateRise {
@@ -187,9 +219,9 @@ body {
 }
 
 .gate-title {
-  margin-top: 24px;
+  margin-top: 10px;
   font-family: 'Fredoka', sans-serif;
-  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
   font-weight: 600;
   line-height: 1.15;
   color: var(--walnut);
@@ -411,21 +443,21 @@ body.is-scroll-locked {
   gap: 18px clamp(20px, 3.6vw, 44px);
 }
 
-/* WhatsApp-style Speech Bubble coming from Mascot */
+/* MAVI-Themed Speech Bubble coming from Mascot */
 .wa-bubble {
   grid-area: bubble;
   position: relative;
-  background: #E7FFDB;
-  border: 1.5px solid rgba(18, 140, 126, 0.24);
-  border-radius: 22px 4px 22px 22px;
-  padding: 18px 22px 14px;
-  box-shadow: 0 14px 32px rgba(59, 40, 32, 0.14);
+  background: linear-gradient(145deg, var(--ivory) 0%, #F4E7DE 100%);
+  border: 2px solid rgba(107, 15, 18, 0.18);
+  border-radius: 24px 4px 24px 24px;
+  padding: 20px 24px 18px;
+  box-shadow: 0 18px 36px rgba(107, 15, 18, 0.14);
   opacity: 0;
-  transform: translateX(22px) scale(0.92);
+  transform: translateX(26px) scale(0.9);
 }
 
 .main-invitation.is-visible .wa-bubble {
-  animation: waPop 0.65s cubic-bezier(0.22, 1.32, 0.36, 1) 0.42s forwards;
+  animation: waPop 0.75s cubic-bezier(0.22, 1.32, 0.36, 1) 1.35s forwards;
 }
 
 @keyframes waPop {
@@ -437,37 +469,25 @@ body.is-scroll-locked {
 
 .wa-tail {
   position: absolute;
-  top: -1.5px;
-  right: -13px;
+  top: -2px;
+  right: -14px;
   width: 16px;
   height: 18px;
-  background: #E7FFDB;
-  border-top: 1.5px solid rgba(18, 140, 126, 0.24);
+  background: #F4E7DE;
+  border-top: 2px solid rgba(107, 15, 18, 0.18);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
-.wa-sender {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.wa-sender-name {
-  font-size: 0.78rem;
+.bubble-eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
   font-weight: 800;
-  color: var(--burgundy);
-  letter-spacing: 0.03em;
-}
-
-.wa-sender-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #075E54;
-  background: rgba(37, 211, 102, 0.16);
-  padding: 2px 8px;
+  letter-spacing: 0.14em;
+  color: var(--white);
+  background: var(--crimson);
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
+  margin-bottom: 8px;
 }
 
 .wa-headline {
@@ -475,31 +495,14 @@ body.is-scroll-locked {
   font-size: clamp(1.32rem, 2.8vw, 2.05rem);
   font-weight: 700;
   line-height: 1.15;
-  color: #111B21;
+  color: var(--burgundy);
 }
 
 .wa-sub {
-  margin-top: 6px;
-  font-size: clamp(0.88rem, 1.5vw, 1.02rem);
+  margin-top: 7px;
+  font-size: clamp(0.88rem, 1.5vw, 1.04rem);
   font-weight: 600;
-  color: #2A3942;
-}
-
-.wa-meta {
-  margin-top: 8px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #5E6E76;
-}
-
-.wa-ticks {
-  color: #34B7F1;
-  font-weight: 800;
-  letter-spacing: -2px;
+  color: var(--walnut);
 }
 
 /* Mascot Stage & Entrance Animation (Right Side) */
@@ -622,7 +625,12 @@ body.is-scroll-locked {
   border-radius: var(--radius-pill);
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(59, 40, 32, 0.1);
+  opacity: 0;
   transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-invitation.is-visible .mascot-chip {
+  animation: cardEnter 0.55s ease 1.1s forwards;
 }
 
 .mascot-chip:hover {
@@ -639,7 +647,7 @@ body.is-scroll-locked {
 }
 
 .main-invitation.is-visible .invitation-col {
-  animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+  animation: cardEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
 }
 
 @keyframes cardEnter {
@@ -1171,6 +1179,177 @@ body.is-scroll-locked {
   background: var(--crimson-bright);
   padding: 4px 10px;
   border-radius: var(--radius-pill);
+}
+
+/* ===========================
+   CLOSING COUNTDOWN FINALE
+=========================== */
+.countdown-finale {
+  padding-bottom: clamp(54px, 7vw, 88px);
+}
+
+.countdown-finale-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(155deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px);
+  box-shadow: 0 26px 56px rgba(107, 15, 18, 0.32);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.countdown-finale-card.is-spotlight {
+  transform: scale(1.018);
+  box-shadow: 0 30px 68px rgba(184, 29, 36, 0.44);
+}
+
+.finale-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--crimson-bright);
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.finale-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.finale-sub {
+  margin-top: 8px;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.finale-grid {
+  max-width: 640px;
+  margin: 26px auto 0;
+  gap: 12px;
+}
+
+.finale-grid .cd-item {
+  padding: 16px 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.finale-grid .cd-val {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+}
+
+.finale-grid .cd-unit {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.finale-note {
+  margin-top: 22px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  color: #F8DFC8;
+}
+
+/* ===========================
+   FLOATING MASCOT TOUR GUIDE
+=========================== */
+.tour-guide {
+  position: fixed;
+  right: 14px;
+  bottom: 68px;
+  z-index: 74;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(28px) scale(0.92);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1.24, 0.36, 1);
+}
+
+.tour-guide[hidden] {
+  display: none;
+}
+
+.tour-guide.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.tour-guide-bubble {
+  position: relative;
+  pointer-events: auto;
+  max-width: min(250px, 56vw);
+  background: linear-gradient(145deg, var(--ivory) 0%, #F4E7DE 100%);
+  border: 2px solid rgba(107, 15, 18, 0.22);
+  border-radius: 18px 18px 4px 18px;
+  padding: 10px 14px 11px;
+  box-shadow: 0 14px 32px rgba(59, 40, 32, 0.22);
+}
+
+.tour-guide-tail {
+  position: absolute;
+  bottom: -2px;
+  right: -11px;
+  width: 13px;
+  height: 15px;
+  background: #F4E7DE;
+  border-bottom: 2px solid rgba(107, 15, 18, 0.22);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.tour-guide-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: none;
+  background: transparent;
+  color: var(--walnut-soft);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 5px;
+}
+
+.tour-guide-tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  background: var(--crimson);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 4px;
+}
+
+.tour-guide-msg {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--burgundy);
+}
+
+.tour-guide-img {
+  pointer-events: auto;
+  width: clamp(78px, 18vw, 108px);
+  height: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 18px rgba(59, 40, 32, 0.28));
+  animation: mascotBob 3.4s ease-in-out infinite;
 }
 
 /* ===========================

@@ -71,6 +71,15 @@
       <div class="mavi-wordmark" aria-label="MAVI">MAVI</div>
       <p class="mavi-subtagline">GOOD VIBES <span class="sep">|</span> GREAT TIMES</p>
 
+      <div class="gate-mascot-wrap">
+        <div class="gate-mascot-glow" aria-hidden="true"></div>
+        <img
+          src="assets/mavi-mascot.png"
+          alt="MAVI Coffee Cup Mascot welcoming you"
+          class="gate-mascot-img"
+        />
+      </div>
+
       <h1 class="gate-title">
         Welcome to <span class="highlight-script">Mavi's</span> Opening
       </h1>
@@ -109,24 +118,17 @@
       </div>
     </header>
 
-    <!-- Hero Section: WhatsApp-style Bubble + Right Mascot + Invitation Card -->
+    <!-- Hero Section: Speech Bubble + Right Mascot + Invitation Card -->
     <section class="hero-section">
       <div class="hero-burgundy-curve" aria-hidden="true"></div>
 
       <div class="container hero-grid">
-        <!-- WhatsApp-style Speech Bubble from Mascot -->
+        <!-- MAVI-Themed Speech Bubble from Mascot -->
         <div class="wa-bubble" role="region" aria-label="Welcome message from Mavi">
           <div class="wa-tail" aria-hidden="true"></div>
-          <div class="wa-sender">
-            <span class="wa-sender-name">MAVI Café</span>
-            <span class="wa-sender-tag">Official Invite</span>
-          </div>
+          <span class="bubble-eyebrow">MAVI • TANTA</span>
           <h1 class="wa-headline">Welcome to Mavi's Opening</h1>
           <p class="wa-sub">A new spot in Tanta is waiting for you! ❤️</p>
-          <div class="wa-meta">
-            <span>Just now</span>
-            <span class="wa-ticks" aria-hidden="true">✓✓</span>
-          </div>
         </div>
 
         <!-- Character Column (Right Side) -->
@@ -175,29 +177,6 @@
                 <p class="loc-address">
                   Tanta - End of Qutayni St. with Saeed St., next to Rizk Design
                 </p>
-              </div>
-            </div>
-
-            <!-- Live Countdown -->
-            <div class="countdown-panel" aria-label="Countdown to Opening Day">
-              <p class="countdown-label" id="countdown-heading">Countdown to Opening Day</p>
-              <div class="countdown-grid" id="countdown-grid">
-                <div class="cd-item">
-                  <span class="cd-val" id="cd-days">00</span>
-                  <span class="cd-unit">Days</span>
-                </div>
-                <div class="cd-item">
-                  <span class="cd-val" id="cd-hours">00</span>
-                  <span class="cd-unit">Hours</span>
-                </div>
-                <div class="cd-item">
-                  <span class="cd-val" id="cd-mins">00</span>
-                  <span class="cd-unit">Mins</span>
-                </div>
-                <div class="cd-item">
-                  <span class="cd-val" id="cd-secs">00</span>
-                  <span class="cd-unit">Secs</span>
-                </div>
               </div>
             </div>
 
@@ -347,6 +326,38 @@
       </div>
     </section>
 
+    <!-- Closing Finale: Countdown to Opening Day -->
+    <section id="countdown-finale" class="countdown-finale">
+      <div class="container">
+        <div class="countdown-finale-card" aria-label="Countdown to Opening Day">
+          <span class="finale-pill">THURSDAY 10/12 • GRAND OPENING</span>
+          <h2 class="finale-title" id="countdown-heading">Countdown to Opening Day</h2>
+          <p class="finale-sub">We're counting every second until we welcome you at MAVI Tanta ❤️</p>
+
+          <div class="countdown-grid finale-grid" id="countdown-grid">
+            <div class="cd-item">
+              <span class="cd-val" id="cd-days">00</span>
+              <span class="cd-unit">Days</span>
+            </div>
+            <div class="cd-item">
+              <span class="cd-val" id="cd-hours">00</span>
+              <span class="cd-unit">Hours</span>
+            </div>
+            <div class="cd-item">
+              <span class="cd-val" id="cd-mins">00</span>
+              <span class="cd-unit">Mins</span>
+            </div>
+            <div class="cd-item">
+              <span class="cd-val" id="cd-secs">00</span>
+              <span class="cd-unit">Secs</span>
+            </div>
+          </div>
+
+          <p class="finale-note">Good Vibes | Great Times — See you there! 👀</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -367,6 +378,22 @@
       </div>
     </footer>
   </main>
+
+  <!-- Floating MAVI Mascot Tour Guide (walks with you through the site) -->
+  <aside id="tour-guide" class="tour-guide" hidden aria-live="polite">
+    <div id="tour-guide-bubble" class="tour-guide-bubble">
+      <button id="tour-guide-close" class="tour-guide-close" type="button" hidden aria-label="Hide guide">×</button>
+      <span class="tour-guide-tag">MAVI GUIDE</span>
+      <p id="tour-guide-msg" class="tour-guide-msg">Come inside with me! ☕</p>
+      <div class="tour-guide-tail" aria-hidden="true"></div>
+    </div>
+    <img
+      id="tour-guide-img"
+      src="assets/mavi-mascot.png"
+      alt="MAVI Tour Guide Mascot"
+      class="tour-guide-img"
+    />
+  </aside>
 
   <div id="tour-banner" class="tour-banner" hidden aria-live="polite">
     <span class="tour-dot" aria-hidden="true"></span>
