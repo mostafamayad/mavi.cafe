@@ -362,14 +362,20 @@ body {
   gap: 10px;
 }
 
-.ar-pill {
-  font-family: 'Cairo', sans-serif;
+body.is-scroll-locked {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.en-pill {
   background: var(--burgundy);
   color: var(--white);
-  padding: 5px 14px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 /* Hero Section */
@@ -397,13 +403,108 @@ body {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(260px, 0.92fr) minmax(320px, 1.2fr);
+  grid-template-columns: minmax(320px, 1.15fr) minmax(260px, 0.85fr);
+  grid-template-areas:
+    "bubble mascot"
+    "details mascot";
   align-items: center;
-  gap: clamp(24px, 4vw, 48px);
+  gap: 18px clamp(20px, 3.6vw, 44px);
 }
 
-/* Mascot Stage & Entrance Animation */
+/* WhatsApp-style Speech Bubble coming from Mascot */
+.wa-bubble {
+  grid-area: bubble;
+  position: relative;
+  background: #E7FFDB;
+  border: 1.5px solid rgba(18, 140, 126, 0.24);
+  border-radius: 22px 4px 22px 22px;
+  padding: 18px 22px 14px;
+  box-shadow: 0 14px 32px rgba(59, 40, 32, 0.14);
+  opacity: 0;
+  transform: translateX(22px) scale(0.92);
+}
+
+.main-invitation.is-visible .wa-bubble {
+  animation: waPop 0.65s cubic-bezier(0.22, 1.32, 0.36, 1) 0.42s forwards;
+}
+
+@keyframes waPop {
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.wa-tail {
+  position: absolute;
+  top: -1.5px;
+  right: -13px;
+  width: 16px;
+  height: 18px;
+  background: #E7FFDB;
+  border-top: 1.5px solid rgba(18, 140, 126, 0.24);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.wa-sender {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.wa-sender-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--burgundy);
+  letter-spacing: 0.03em;
+}
+
+.wa-sender-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #075E54;
+  background: rgba(37, 211, 102, 0.16);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.wa-headline {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.32rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #111B21;
+}
+
+.wa-sub {
+  margin-top: 6px;
+  font-size: clamp(0.88rem, 1.5vw, 1.02rem);
+  font-weight: 600;
+  color: #2A3942;
+}
+
+.wa-meta {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #5E6E76;
+}
+
+.wa-ticks {
+  color: #34B7F1;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+/* Mascot Stage & Entrance Animation (Right Side) */
 .mascot-stage {
+  grid-area: mascot;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -470,7 +571,7 @@ body {
   filter: drop-shadow(0 24px 28px rgba(59, 40, 32, 0.25));
   transform-origin: bottom center;
   opacity: 0;
-  transform: translateX(-48px) translateY(36px) scale(0.86);
+  transform: translateX(48px) translateY(36px) scale(0.86);
 }
 
 .main-invitation.is-visible .mascot-img {
@@ -487,7 +588,7 @@ body {
 @keyframes mascotEnter {
   from {
     opacity: 0;
-    transform: translateX(-54px) translateY(40px) scale(0.84) rotate(-4deg);
+    transform: translateX(54px) translateY(40px) scale(0.84) rotate(4deg);
   }
   to {
     opacity: 1;
@@ -532,6 +633,7 @@ body {
 
 /* Invitation Column */
 .invitation-col {
+  grid-area: details;
   opacity: 0;
   transform: translateY(24px);
 }
@@ -798,11 +900,13 @@ body {
   flex-direction: column;
   gap: 10px;
   box-shadow: 0 18px 36px rgba(59, 40, 32, 0.1);
-  transition: transform 0.25s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.corner-card:hover {
-  transform: translateY(-4px);
+.corner-card:hover,
+.corner-card.is-spotlight {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 48px rgba(184, 29, 36, 0.24);
 }
 
 .corner-cafe {
@@ -1116,6 +1220,55 @@ body {
   background: var(--crimson);
 }
 
+.tour-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  white-space: nowrap;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(28, 25, 23, 0.9);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.tour-banner[hidden] {
+  display: none;
+}
+
+.tour-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF5964;
+  animation: livePulse 1.4s infinite;
+}
+
+.tour-progress {
+  width: 64px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.tour-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #FF7A80, #F4C97A);
+  transition: width 0.2s linear;
+}
+
 .toast {
   position: fixed;
   bottom: 24px;
@@ -1144,30 +1297,57 @@ body {
 =========================== */
 @media (max-width: 900px) {
   .hero-burgundy-curve {
-    width: 100%;
-    height: 36%;
-    right: 0;
-    border-radius: 0 0 44% 44%;
-    opacity: 0.14;
+    width: 44%;
+    height: 300px;
+    right: -6%;
+    top: 0;
+    border-radius: 0 0 0 60%;
+    opacity: 0.9;
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
+    grid-template-columns: minmax(0, 1fr) 136px;
+    grid-template-areas:
+      "bubble mascot"
+      "details details";
+    align-items: center;
+    gap: 16px 10px;
+  }
+
+  .wa-bubble {
+    padding: 13px 14px 10px;
+    border-radius: 18px 4px 18px 18px;
+  }
+
+  .wa-headline {
+    font-size: 1.15rem;
+  }
+
+  .wa-sub {
+    font-size: 0.84rem;
+  }
+
+  .mascot-stage {
+    align-items: flex-end;
+  }
+
+  .steam-wrap {
+    width: 64px;
+    height: 24px;
+    margin-bottom: -10px;
   }
 
   .mascot-img {
-    width: min(74vw, 310px);
+    width: 132px;
+  }
+
+  .mascot-chip {
+    font-size: 0.72rem;
+    padding: 5px 10px;
   }
 
   .opening-kicker {
     justify-content: center;
-  }
-
-  .speech-pointer {
-    left: 50%;
-    top: -13px;
-    transform: translateX(-50%) rotate(135deg);
   }
 
   .invite-date-box,
@@ -1186,6 +1366,25 @@ body {
 }
 
 @media (max-width: 520px) {
+  .top-actions {
+    gap: 6px;
+  }
+
+  .mini-logo {
+    font-size: 1.32rem;
+  }
+
+  .en-pill {
+    font-size: 0.66rem;
+    padding: 4px 9px;
+  }
+
+  .btn-ghost-sm {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
   .vibe-selector {
     grid-template-columns: 1fr;
   }

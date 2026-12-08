@@ -7,10 +7,15 @@
   const enterBtn = document.getElementById("enter-btn");
   const replayBtn = document.getElementById("replay-intro-btn");
   const soundToggleBtn = document.getElementById("sound-toggle-btn");
-  const gateTimerEl = document.getElementById("gate-timer");
   const mascotImg = document.getElementById("mascot-img");
   const boopBtn = document.getElementById("boop-mascot-btn");
   const moodBanner = document.getElementById("mascot-mood-banner");
+
+  const tourBanner = document.getElementById("tour-banner");
+  const tourProgressFill = document.getElementById("tour-progress-fill");
+  const cornerCards = document.querySelectorAll(".corner-card");
+  const cornersSection = document.querySelector(".corners-section");
+  const rsvpSection = document.querySelector(".rsvp-section");
 
   const copyAddressBtn = document.getElementById("copy-address-btn");
   const calendarBtn = document.getElementById("calendar-btn");
@@ -25,17 +30,169 @@
   const vipPass = document.getElementById("vip-pass");
   const vibeButtons = document.querySelectorAll(".vibe-btn");
 
-  let gateInterval = null;
   let hasEntered = false;
   let toastTimeout = null;
   let soundEnabled = true;
   let audioCtx = null;
 
+  let isScrollLocked = true;
+  let tourTimeouts = [];
+  let tourRafId = null;
+  let tourProgressTimer = null;
+
+  const mascotLines = [
+    "☕ Hot take: Your favorite cup in Tanta is brewing right here!",
+    "🎮 Bring your squad — PlayStation under the starlight ceiling awaits!",
+    "🎬 Cozy cinema corner + good vibes = Thursday night sorted!",
+    "❤️ Can't wait to welcome you at Qutayni & Saeed St.!"
+  ];
+  let mascotLineIdx = 0;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toastEl.classList.remove("show"), 3000);
+  }
+
   /* ===========================
-     WEB AUDIO SOUND EFFECTS
+     SCROLL LOCK (VIDEO TOUR)
   =========================== */
+  function preventUserScroll(e) {
+    if (!isScrollLocked) return;
+    e.preventDefault();
+  }
+
+  function preventScrollKeys(e) {
+    if (!isScrollLocked) return;
+    const keys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+    if (keys.includes(e.key)) {
+      e.preventDefault();
+    }
+  }
+
+  window.addEventListener("wheel", preventUserScroll, { passive: false });
+  window.addEventListener("touchmove", preventUserScroll, { passive: false });
+  window.addEventListener("keydown", preventScrollKeys, { passive: false });
+
+  function lockScroll() {
+    isScrollLocked = true;
+    document.body.classList.add("is-scroll-locked");
+  }
+
+  function unlockScroll() {
+    isScrollLocked = false;
+    document.body.classList.remove("is-scroll-locked");
+  }
+
+  lockScroll();
+
+  function animateScrollTo(targetY, durationMs) {
+    cancelAnimationFrame(tourRafId);
+    const startY = window.scrollY || window.pageYOffset;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const clampedTarget = Math.min(Math.max(0, targetY), maxScroll);
+    const distance = clampedTarget - startY;
+    const startTime = performance.now();
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / durationMs);
+      window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+      if (progress < 1) {
+        tourRafId = requestAnimationFrame(step);
+      }
+    }
+
+    tourRafId = requestAnimationFrame(step);
+  }
+
+  function clearTourTimers() {
+    tourTimeouts.forEach((id) => clearTimeout(id));
+    tourTimeouts = [];
+    clearInterval(tourProgressTimer);
+    cancelAnimationFrame(tourRafId);
+    cornerCards.forEach((card) => card.classList.remove("is-spotlight"));
+    tourBanner.hidden = true;
+    tourProgressFill.style.width = "0%";
+  }
+
+  function playGuidedTour() {
+    clearTourTimers();
+    lockScroll();
+    window.scrollTo(0, 0);
+
+    const totalMs = 10800;
+    const startedAt = performance.now();
+    tourBanner.hidden = false;
+    tourProgressFill.style.width = "0%";
+
+    tourProgressTimer = setInterval(() => {
+      const pct = Math.min(100, ((performance.now() - startedAt) / totalMs) * 100);
+      tourProgressFill.style.width = `${pct.toFixed(1)}%`;
+    }, 80);
+
+    // Scene 2: Glide down to Cafe / PlayStation / Cinema corners
+    tourTimeouts.push(
+      setTimeout(() => {
+        const y = cornersSection.getBoundingClientRect().top + window.scrollY - 72;
+        animateScrollTo(y, 2100);
+      }, 3400)
+    );
+
+    // Spotlight each experience card sequentially
+    cornerCards.forEach((card, idx) => {
+      tourTimeouts.push(
+        setTimeout(() => {
+          cornerCards.forEach((c) => c.classList.remove("is-spotlight"));
+          card.classList.add("is-spotlight");
+        }, 5400 + idx * 750)
+      );
+    });
+
+    // Scene 3: Glide down to MAVI Opening Pass & Footer
+    tourTimeouts.push(
+      setTimeout(() => {
+        cornerCards.forEach((c) => c.classList.remove("is-spotlight"));
+        const y = rsvpSection.getBoundingClientRect().top + window.scrollY - 76;
+        animateScrollTo(y, 2000);
+      }, 7800)
+    );
+
+    // End of showcase: unlock free scrolling
+    tourTimeouts.push(
+      setTimeout(() => {
+        clearInterval(tourProgressTimer);
+        tourProgressFill.style.width = "100%";
+        tourBanner.hidden = true;
+        unlockScroll();
+        showToast("✨ Tour complete — feel free to scroll & explore!");
+      }, totalMs)
+    );
+  }
+
+  /* ===========================
+     WEB AUDIO: SFX + LOUNGE MUSIC
+  =========================== */
+  let loungeMaster = null;
+  let loungeFilter = null;
+  let loungeLoopTimer = null;
+  let loungePlaying = false;
+  let barIndex = 0;
+
+  // Upscale Restaurant Bossa-Lounge Rhodes Progression (Fmaj9 -> Em7 -> Dm9 -> Cmaj9/G13sus4)
+  const loungeBars = [
+    { bass: 87.31, chord: [174.61, 220.0, 261.63, 329.63, 392.0] }, // Fmaj9
+    { bass: 82.41, chord: [164.81, 196.0, 246.94, 293.66, 392.0] }, // Em7
+    { bass: 73.42, chord: [146.83, 174.61, 220.0, 261.63, 329.63] }, // Dm9
+    { bass: 65.41, chord: [130.81, 164.81, 196.0, 246.94, 293.66] }  // Cmaj9
+  ];
+
   function getAudioContext() {
-    if (!soundEnabled) return null;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
     if (!audioCtx) {
@@ -47,15 +204,171 @@
     return audioCtx;
   }
 
-  function unlockAudio() {
-    if (!soundEnabled) return;
-    getAudioContext();
+  function ensureLoungeBus(ctxAudio) {
+    if (loungeMaster) return;
+
+    loungeFilter = ctxAudio.createBiquadFilter();
+    loungeFilter.type = "lowpass";
+    loungeFilter.frequency.value = 1950;
+    loungeFilter.Q.value = 0.7;
+
+    loungeMaster = ctxAudio.createGain();
+    loungeMaster.gain.value = 0.0001;
+
+    // Gentle room echo for warm restaurant ambience
+    const delay = ctxAudio.createDelay(0.6);
+    delay.delayTime.value = 0.32;
+    const feedback = ctxAudio.createGain();
+    feedback.gain.value = 0.24;
+    const wetGain = ctxAudio.createGain();
+    wetGain.gain.value = 0.28;
+
+    loungeFilter.connect(loungeMaster);
+    loungeFilter.connect(delay);
+    delay.connect(feedback);
+    feedback.connect(delay);
+    delay.connect(wetGain);
+    wetGain.connect(loungeMaster);
+
+    loungeMaster.connect(ctxAudio.destination);
   }
 
-  window.addEventListener("pointerdown", unlockAudio, { once: true });
-  window.addEventListener("keydown", unlockAudio, { once: true });
+  function playRhodesNote(ctxAudio, freq, startTime, duration, peakGain) {
+    const osc = ctxAudio.createOscillator();
+    const harm = ctxAudio.createOscillator();
+    const noteGain = ctxAudio.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, startTime);
+
+    // Subtle bell-tine shimmer on attack
+    harm.type = "triangle";
+    harm.frequency.setValueAtTime(freq * 2, startTime);
+
+    const harmGain = ctxAudio.createGain();
+    harmGain.gain.setValueAtTime(peakGain * 0.22, startTime);
+    harmGain.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.45, duration));
+
+    noteGain.gain.setValueAtTime(0.0001, startTime);
+    noteGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.035);
+    noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(noteGain);
+    harm.connect(harmGain);
+    harmGain.connect(noteGain);
+    noteGain.connect(loungeFilter);
+
+    osc.start(startTime);
+    harm.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+    harm.stop(startTime + duration + 0.05);
+  }
+
+  function playWarmBass(ctxAudio, freq, startTime, duration) {
+    const osc = ctxAudio.createOscillator();
+    const bassGain = ctxAudio.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, startTime);
+
+    bassGain.gain.setValueAtTime(0.0001, startTime);
+    bassGain.gain.linearRampToValueAtTime(0.14, startTime + 0.05);
+    bassGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(bassGain);
+    bassGain.connect(loungeFilter);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
+  function playSoftBrush(ctxAudio, startTime) {
+    const len = Math.floor(ctxAudio.sampleRate * 0.045);
+    const buf = ctxAudio.createBuffer(1, len, ctxAudio.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    }
+
+    const src = ctxAudio.createBufferSource();
+    src.buffer = buf;
+
+    const hp = ctxAudio.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 5200;
+
+    const brushGain = ctxAudio.createGain();
+    brushGain.gain.setValueAtTime(0.02, startTime);
+    brushGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.045);
+
+    src.connect(hp);
+    hp.connect(brushGain);
+    brushGain.connect(loungeMaster);
+    src.start(startTime);
+  }
+
+  function scheduleLoungeBar() {
+    if (!loungePlaying || !soundEnabled || !audioCtx || audioCtx.state !== "running") return;
+
+    const beat = 60 / 74; // Relaxed 74 BPM fine-dining tempo
+    const barDuration = beat * 4;
+    const now = audioCtx.currentTime + 0.05;
+    const bar = loungeBars[barIndex % loungeBars.length];
+    barIndex += 1;
+
+    // Warm upright bass pulse (beat 1 & syncopated beat 2.5)
+    playWarmBass(audioCtx, bar.bass, now, beat * 1.4);
+    playWarmBass(audioCtx, bar.bass * 1.5, now + beat * 2.5, beat * 1.1);
+
+    // Rolled Rhodes jazz chord at start of bar + gentle bossa comping hit
+    bar.chord.forEach((freq, idx) => {
+      playRhodesNote(audioCtx, freq, now + idx * 0.032, barDuration * 0.85, 0.045);
+    });
+    bar.chord.slice(1, 4).forEach((freq, idx) => {
+      playRhodesNote(audioCtx, freq, now + beat * 1.75 + idx * 0.025, beat * 1.1, 0.03);
+      playRhodesNote(audioCtx, freq, now + beat * 3.25 + idx * 0.025, beat * 0.85, 0.026);
+    });
+
+    // Subtle brushed shaker pulse
+    for (let b = 0; b < 8; b += 1) {
+      if (b % 2 === 1) {
+        playSoftBrush(audioCtx, now + b * (beat / 2));
+      }
+    }
+  }
+
+  function startLoungeMusic() {
+    if (!soundEnabled) return;
+    const ctxAudio = getAudioContext();
+    if (!ctxAudio) return;
+
+    ensureLoungeBus(ctxAudio);
+    const now = ctxAudio.currentTime;
+    loungeMaster.gain.cancelScheduledValues(now);
+    loungeMaster.gain.setValueAtTime(Math.max(0.0001, loungeMaster.gain.value), now);
+    loungeMaster.gain.linearRampToValueAtTime(0.42, now + 1.2);
+
+    if (loungePlaying) return;
+    loungePlaying = true;
+    barIndex = 0;
+
+    const barMs = (60 / 74) * 4 * 1000;
+    scheduleLoungeBar();
+    loungeLoopTimer = setInterval(scheduleLoungeBar, barMs);
+  }
+
+  function stopLoungeMusic() {
+    loungePlaying = false;
+    clearInterval(loungeLoopTimer);
+    loungeLoopTimer = null;
+    if (loungeMaster && audioCtx) {
+      const now = audioCtx.currentTime;
+      loungeMaster.gain.cancelScheduledValues(now);
+      loungeMaster.gain.setValueAtTime(Math.max(0.0001, loungeMaster.gain.value), now);
+      loungeMaster.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+    }
+  }
 
   function playTone({ freq = 440, endFreq = null, duration = 0.18, type = "sine", gain = 0.12, delay = 0 }) {
+    if (!soundEnabled) return;
     const ctxAudio = getAudioContext();
     if (!ctxAudio || ctxAudio.state !== "running") return;
 
@@ -81,6 +394,7 @@
   }
 
   function playPopNoise(delay = 0, gain = 0.08) {
+    if (!soundEnabled) return;
     const ctxAudio = getAudioContext();
     if (!ctxAudio || ctxAudio.state !== "running") return;
 
@@ -111,28 +425,24 @@
 
   const sfx = {
     enter() {
-      // Cozy cafe entrance chime + soft confetti pop
       [523.25, 659.25, 783.99, 1046.5].forEach((note, idx) => {
-        playTone({ freq: note, duration: 0.42, type: "triangle", gain: 0.11, delay: idx * 0.075 });
+        playTone({ freq: note, duration: 0.42, type: "triangle", gain: 0.1, delay: idx * 0.075 });
       });
-      playPopNoise(0.32, 0.09);
+      playPopNoise(0.32, 0.08);
     },
     boop() {
-      // Playful mascot rubber-hose bounce + ceramic cup clink
-      playTone({ freq: 290, endFreq: 580, duration: 0.14, type: "sine", gain: 0.14 });
+      playTone({ freq: 290, endFreq: 580, duration: 0.14, type: "sine", gain: 0.13 });
       playTone({ freq: 1320, endFreq: 1180, duration: 0.12, type: "triangle", gain: 0.07, delay: 0.06 });
     },
     tap() {
-      // Warm wooden UI click
-      playTone({ freq: 520, endFreq: 310, duration: 0.07, type: "triangle", gain: 0.09 });
+      playTone({ freq: 520, endFreq: 310, duration: 0.07, type: "triangle", gain: 0.08 });
     },
     celebrate() {
-      // Grand opening fanfare + celebratory pops
       [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((note, idx) => {
-        playTone({ freq: note, duration: 0.36, type: "triangle", gain: 0.12, delay: idx * 0.07 });
+        playTone({ freq: note, duration: 0.36, type: "triangle", gain: 0.11, delay: idx * 0.07 });
       });
-      playPopNoise(0.12, 0.1);
-      playPopNoise(0.28, 0.09);
+      playPopNoise(0.12, 0.09);
+      playPopNoise(0.28, 0.08);
     }
   };
 
@@ -148,74 +458,45 @@
     if (soundEnabled) {
       getAudioContext();
       sfx.tap();
-      showToast("🔊 Sound effects on!");
+      if (hasEntered) startLoungeMusic();
+      showToast("🔊 Music & sound effects on!");
     } else {
-      showToast("🔇 Sound effects muted");
+      stopLoungeMusic();
+      showToast("🔇 Sound muted");
     }
   });
 
-  const mascotLines = [
-    "☕ Hot take: Your favorite cup in Tanta is brewing right here!",
-    "🎮 Bring your squad — PlayStation under the starlight ceiling awaits!",
-    "🎬 Cozy cinema corner + good vibes = Thursday night sorted!",
-    "❤️ Can't wait to welcome you at Qutayni & Saeed St.!"
-  ];
-  let mascotLineIdx = 0;
-
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toastEl.classList.remove("show"), 2800);
-  }
-
   /* ===========================
-     GATE -> MASCOT ENTRANCE
+     GATE -> TOUR ENTRANCE
   =========================== */
   function enterInvitation() {
     if (hasEntered) return;
     hasEntered = true;
-    clearInterval(gateInterval);
 
+    getAudioContext();
     welcomeGate.classList.add("is-hidden");
     mainInvitation.classList.add("is-visible");
     mainInvitation.setAttribute("aria-hidden", "false");
 
     sfx.enter();
+    startLoungeMusic();
     setTimeout(() => launchConfetti(75), 350);
+    playGuidedTour();
   }
 
-  function startGateCountdown() {
-    clearInterval(gateInterval);
-    let secondsLeft = 3;
-    gateTimerEl.textContent = String(secondsLeft);
-
-    gateInterval = setInterval(() => {
-      secondsLeft -= 1;
-      if (secondsLeft <= 0) {
-        enterInvitation();
-      } else {
-        gateTimerEl.textContent = String(secondsLeft);
-      }
-    }, 1000);
-  }
-
-  enterBtn.addEventListener("click", () => {
-    getAudioContext();
-    enterInvitation();
-  });
+  enterBtn.addEventListener("click", enterInvitation);
 
   replayBtn.addEventListener("click", () => {
     sfx.tap();
+    clearTourTimers();
+    stopLoungeMusic();
     hasEntered = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    lockScroll();
+    window.scrollTo(0, 0);
     mainInvitation.classList.remove("is-visible");
     mainInvitation.setAttribute("aria-hidden", "true");
     welcomeGate.classList.remove("is-hidden");
-    startGateCountdown();
   });
-
-  startGateCountdown();
 
   /* ===========================
      MASCOT INTERACTION
@@ -311,7 +592,7 @@
   shareBtn.addEventListener("click", async () => {
     sfx.tap();
     const shareData = {
-      title: "Welcome to Mavi's Opening ❤️",
+      title: "MAVI Café — Welcome to Mavi's Opening ❤️",
       text: "A new spot in Tanta is waiting for you! ❤️ See you on Thursday 10/12! 👀 📍 Tanta - End of Qutayni St. with Saeed St., next to Rizk Design",
       url: window.location.href
     };
@@ -403,7 +684,6 @@
 
   function animateConfetti() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
     particles = particles.filter((p) => p.y < canvas.height + 30 && p.life > 0.05);
 
     for (const p of particles) {

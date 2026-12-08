@@ -84,7 +84,7 @@
         <span class="btn-icon" aria-hidden="true">☕</span>
       </button>
 
-      <p id="auto-enter-hint" class="auto-hint">Opening automatically in <span id="gate-timer">3</span>s…</p>
+      <p id="auto-enter-hint" class="auto-hint">Tap Open to start the MAVI experience &amp; music 🎶</p>
     </div>
   </section>
 
@@ -98,8 +98,8 @@
           <span class="mini-tag">GOOD VIBES | GREAT TIMES</span>
         </div>
         <div class="top-actions">
-          <span class="ar-pill" lang="ar" dir="rtl">ماڤي في طنطا ❤️</span>
-          <button id="sound-toggle-btn" class="btn-ghost-sm" type="button" aria-pressed="true" title="Toggle Sound Effects">
+          <span class="en-pill">MAVI in Tanta ❤️</span>
+          <button id="sound-toggle-btn" class="btn-ghost-sm" type="button" aria-pressed="true" title="Toggle Music & Sound Effects">
             🔊 Sound
           </button>
           <button id="replay-intro-btn" class="btn-ghost-sm" type="button" title="Replay Welcome">
@@ -109,12 +109,27 @@
       </div>
     </header>
 
-    <!-- Hero Section: Welcome + Character Entrance + Speech Card -->
+    <!-- Hero Section: WhatsApp-style Bubble + Right Mascot + Invitation Card -->
     <section class="hero-section">
       <div class="hero-burgundy-curve" aria-hidden="true"></div>
 
       <div class="container hero-grid">
-        <!-- Character Column -->
+        <!-- WhatsApp-style Speech Bubble from Mascot -->
+        <div class="wa-bubble" role="region" aria-label="Welcome message from Mavi">
+          <div class="wa-tail" aria-hidden="true"></div>
+          <div class="wa-sender">
+            <span class="wa-sender-name">MAVI Café</span>
+            <span class="wa-sender-tag">Official Invite</span>
+          </div>
+          <h1 class="wa-headline">Welcome to Mavi's Opening</h1>
+          <p class="wa-sub">A new spot in Tanta is waiting for you! ❤️</p>
+          <div class="wa-meta">
+            <span>Just now</span>
+            <span class="wa-ticks" aria-hidden="true">✓✓</span>
+          </div>
+        </div>
+
+        <!-- Character Column (Right Side) -->
         <div class="mascot-stage">
           <div class="mascot-glow" aria-hidden="true"></div>
           <div class="steam-wrap" aria-hidden="true">
@@ -129,25 +144,18 @@
             class="mascot-img"
           />
           <button id="boop-mascot-btn" class="mascot-chip" type="button">
-            ✨ Tap me for a vibe!
+            ✨ Tap me!
           </button>
         </div>
 
-        <!-- Speech & Invitation Card Column -->
+        <!-- Invitation Details Card -->
         <div class="invitation-col">
           <div class="opening-kicker">
-            <span class="pill-maroon">WELCOME TO MAVI'S OPENING</span>
             <span class="pill-cream">☕ Café • 🎮 PlayStation • 🎬 Cinema</span>
           </div>
 
-          <div class="speech-card" role="region" aria-label="Mavi Opening Invitation Message">
-            <div class="speech-pointer" aria-hidden="true"></div>
-
+          <div class="speech-card" role="region" aria-label="Mavi Opening Invitation Details">
             <div id="mascot-mood-banner" class="mood-toast" hidden></div>
-
-            <h2 class="invite-lead">
-              A new spot in Tanta is waiting for you! <span aria-hidden="true">❤️</span>
-            </h2>
 
             <div class="invite-date-box">
               <div class="date-badge">
@@ -359,6 +367,12 @@
       </div>
     </footer>
   </main>
+
+  <div id="tour-banner" class="tour-banner" hidden aria-live="polite">
+    <span class="tour-dot" aria-hidden="true"></span>
+    <span class="tour-text">Playing MAVI Opening Tour…</span>
+    <span class="tour-progress"><span id="tour-progress-fill" class="tour-progress-fill"></span></span>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
