@@ -161,7 +161,7 @@
     lockScroll();
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-    const totalMs = 2000;
+    const totalMs = 4000;
     const startedAt = performance.now();
     tourBanner.hidden = false;
     tourProgressFill.style.width = "0%";
@@ -175,7 +175,7 @@
     launchConfetti(60);
     showTourGuide("Come inside with me! ❤️");
 
-    // Single uninterrupted, silky-smooth pull straight to the bottom (Countdown Finale) within 2 seconds
+    // Single uninterrupted, silky-smooth 4-second pull straight to the bottom (Countdown Finale)
     const bottomY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     animateScrollTo(bottomY, totalMs);
 
