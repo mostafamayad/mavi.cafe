@@ -44,8 +44,11 @@
   />
   <meta name="theme-color" content="#6B0F12" />
 
-  <!-- Preload optimized mascot so it appears instantly -->
+  <!-- Preload optimized mascot & corner photos so everything appears instantly -->
   <link rel="preload" as="image" href="assets/mavi-mascot.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/corner-cafe.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/corner-ps.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/corner-cinema.webp" type="image/webp" />
 
   <!-- Fonts matching MAVI brand identity -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -236,7 +239,17 @@
 
         <div class="corners-grid">
           <article class="corner-card corner-cafe">
-            <div class="corner-icon">☕</div>
+            <div class="corner-media">
+              <img
+                src="assets/corner-cafe.webp"
+                alt="MAVI Artisan Café marble counter and espresso"
+                width="640"
+                height="360"
+                decoding="async"
+                loading="eager"
+              />
+              <span class="corner-badge">☕ Café</span>
+            </div>
             <h3>Artisan Café</h3>
             <p>
               Rich coffee, cozy walnut-wood &amp; cream interiors, and warm sunlit corners built for long talks.
@@ -246,7 +259,17 @@
 
           <article class="corner-card corner-starlight">
             <div class="starlight-dots" aria-hidden="true"></div>
-            <div class="corner-icon">🎮</div>
+            <div class="corner-media">
+              <img
+                src="assets/corner-ps.webp"
+                alt="MAVI PlayStation Lounge with starlight ceiling"
+                width="640"
+                height="360"
+                decoding="async"
+                loading="eager"
+              />
+              <span class="corner-badge">🎮 PlayStation</span>
+            </div>
             <h3>PlayStation Lounge</h3>
             <p>
               Step under a twinkling starlight ceiling with deep red ambient lighting for unforgettable match nights.
@@ -256,7 +279,17 @@
 
           <article class="corner-card corner-starlight">
             <div class="starlight-dots" aria-hidden="true"></div>
-            <div class="corner-icon">🎬</div>
+            <div class="corner-media">
+              <img
+                src="assets/corner-cinema.webp"
+                alt="MAVI Private Cinema Room with starlight ceiling"
+                width="640"
+                height="360"
+                decoding="async"
+                loading="eager"
+              />
+              <span class="corner-badge">🎬 Cinema</span>
+            </div>
             <h3>Cinema Room</h3>
             <p>
               Private big-screen sessions with cozy seating — bring your friends and make every night a premiere.

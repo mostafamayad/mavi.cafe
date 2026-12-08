@@ -101,14 +101,18 @@
     const distance = clampedTarget - startY;
     const startTime = performance.now();
 
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    function easeInOutSine(t) {
+      return -(Math.cos(Math.PI * t) - 1) / 2;
     }
 
     function step(now) {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / durationMs);
-      window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+      window.scrollTo({
+        top: startY + distance * easeInOutSine(progress),
+        left: 0,
+        behavior: "instant"
+      });
       if (progress < 1) {
         tourRafId = requestAnimationFrame(step);
       }
@@ -155,9 +159,9 @@
   function playGuidedTour() {
     clearTourTimers();
     lockScroll();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-    const totalMs = 3900;
+    const totalMs = 2000;
     const startedAt = performance.now();
     tourBanner.hidden = false;
     tourProgressFill.style.width = "0%";
@@ -165,44 +169,20 @@
     tourProgressTimer = setInterval(() => {
       const pct = Math.min(100, ((performance.now() - startedAt) / totalMs) * 100);
       tourProgressFill.style.width = `${pct.toFixed(1)}%`;
-    }, 50);
+    }, 30);
 
-    // Step 2: Speech bubble pops out after mascot lands + confetti burst
-    tourTimeouts.push(
-      setTimeout(() => {
-        sfx.boop();
-        launchConfetti(65);
-      }, 500)
-    );
+    sfx.boop();
+    launchConfetti(60);
+    showTourGuide("Come inside with me! ❤️");
 
-    // Step 3: Smooth single glide from Hero -> Corners -> Opening Pass -> Closing Countdown Finale
-    tourTimeouts.push(
-      setTimeout(() => {
-        showTourGuide("Come inside! Café, PS & Cinema await ☕🎮🎬");
-        const y = countdownFinale.getBoundingClientRect().top + window.scrollY - 76;
-        animateScrollTo(y, 2250);
-      }, 1450)
-    );
+    // Single uninterrupted, silky-smooth pull straight to the bottom (Countdown Finale) within 2 seconds
+    const bottomY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    animateScrollTo(bottomY, totalMs);
 
-    tourTimeouts.push(
-      setTimeout(() => {
-        showTourGuide("Grab your MAVI Opening Pass on the way! 🎟️");
-      }, 2400)
-    );
-
-    tourTimeouts.push(
-      setTimeout(() => {
-        showTourGuide("Counting down to Thursday 10/12! ❤️");
-        if (countdownFinaleCard) countdownFinaleCard.classList.add("is-spotlight");
-      }, 3250)
-    );
-
-    // End of showcase (~3.9s total): unlock free scrolling
     tourTimeouts.push(
       setTimeout(() => {
         clearInterval(tourProgressTimer);
         tourProgressFill.style.width = "100%";
-        if (countdownFinaleCard) countdownFinaleCard.classList.remove("is-spotlight");
         tourBanner.hidden = true;
         tourGuideClose.hidden = false;
         showTourGuide("All yours! Scroll freely or tap me anytime ❤️");
